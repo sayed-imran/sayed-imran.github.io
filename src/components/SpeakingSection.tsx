@@ -8,6 +8,7 @@ interface SpeakingEvent {
     event: string;
     title: string;
     date: string;
+    endDate?: string;
     location: string;
     type: string;
     description: string;
@@ -97,11 +98,17 @@ export default function SpeakingSection({ events }: SpeakingSectionProps) {
                                         <div className="space-y-3 mb-4">
                                             <div className="flex items-center text-gray-300 text-sm">
                                                 <Calendar className="w-4 h-4 mr-2" />
-                                                <span>{new Date(event.date).toLocaleDateString('en-US', {
-                                                    year: 'numeric',
-                                                    month: 'long',
-                                                    day: 'numeric'
-                                                })}</span>
+                                                <span>
+                                                    {event.endDate && `${new Date(event.date).toLocaleDateString('en-US', {
+                                                        month: 'long',
+                                                        day: 'numeric'
+                                                    })} – `}
+                                                    {new Date(event.endDate ?? event.date).toLocaleDateString('en-US', {
+                                                        year: 'numeric',
+                                                        month: 'long',
+                                                        day: 'numeric'
+                                                    })}
+                                                </span>
                                             </div>
 
                                             <div className="flex items-center text-gray-300 text-sm">
