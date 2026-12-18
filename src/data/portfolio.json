@@ -441,6 +441,32 @@
     ],
     "speaking": [
         {
+            "id": 33,
+            "event": "DevFest Guwahati 2026",
+            "title": "From Code to Cluster: Building Production-Ready Application from Scratch",
+            "date": "2026-12-13",
+            "location": "Guwahati, Assam, India",
+            "type": "Workshop",
+            "description": "A hands-on Student Track workshop that builds up to Kubernetes instead of starting with YAML. Students containerized a small browser game, then deployed it to a shared GKE cluster through sandboxed per-student namespaces, working through probes, requests and limits, rolling updates, autoscaling, ConfigMaps and Secrets, RBAC and ingress along the way.",
+            "slides": "https://docs.google.com/presentation/d/1BVYuCc0yda5K9IrW-4vzOkEFJ9N4Gk3c6eLYXoMNrWA/edit?usp=sharing",
+            "info": "https://gdg.community.dev/gdg-guwahati/",
+            "repo": "https://github.com/sayed-imran/devfest-guwahati-2026",
+            "audience": 200
+        },
+        {
+            "id": 32,
+            "event": "Google Cloud Community Days Pune 2026",
+            "title": "Bye Bye Sidekick: Next-Gen Kubernetes Service Mesh without the Overhead",
+            "date": "2026-12-06",
+            "location": "Pune, Maharashtra, India",
+            "type": "Session",
+            "description": "Istio ambient mode moves the mesh out of the pod: a per-node ztunnel handles L4 mTLS and identity, and waypoints add L7 only where needed. The session went straight to the multi-cluster case on GKE, covering double-HBONE east-west gateways, a live demo of an app split across Mumbai and Virginia surviving a regional outage, the current limitations, a safe migration order, and where sidecars still win.",
+            "slides": "https://docs.google.com/presentation/d/1rFLdXID6Nt6eC5_NIisBpvgs5VReHOH_W29wCtHLmjE/edit?usp=sharing",
+            "info": "https://gdg.community.dev/events/details/google-gdg-cloud-pune-presents-cloud-community-day-pune-2026/",
+            "repo": "https://github.com/sayed-imran/istio-ambient-multicluster-gke",
+            "audience": 300
+        },
+        {
             "id": 22,
             "event": "DevFest Bhubaneswar 2026",
             "title": "Every Workload Finds Its Runtime: Where Do AI Agents Belong?",

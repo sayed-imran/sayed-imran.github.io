@@ -20,6 +20,7 @@ interface SpeakingEvent {
     slides?: string;
     info?: string;
     recording?: string;
+    repo?: string;
     audience: number;
 }
 
@@ -214,6 +215,19 @@ export default function CommunityDaysShowcase({ heading, tagline, logo, eventPre
                                             >
                                                 <ExternalLink className="w-4 h-4 mr-2" />
                                                 View Slides
+                                            </motion.a>
+                                        )}
+                                        {event.repo && (
+                                            <motion.a
+                                                href={event.repo}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                whileHover={{ scale: 1.05 }}
+                                                whileTap={{ scale: 0.95 }}
+                                                className="inline-flex items-center px-4 py-2 text-sm bg-slate-700 border border-slate-600 text-white rounded-lg hover:bg-slate-600 hover:border-cyan-500 transition-all duration-200"
+                                            >
+                                                <Github className="w-4 h-4 mr-2" />
+                                                View Code
                                             </motion.a>
                                         )}
                                         {event.info && event.info !== event.recording && (
