@@ -16,6 +16,7 @@ interface SpeakingEvent {
     date: string;
     location: string;
     type: string;
+    topics?: string[];
     description: string;
     slides?: string;
     info?: string;
@@ -28,10 +29,12 @@ interface CommunityDaysShowcaseProps {
     heading: string;
     tagline: string;
     logo: string;
-    eventPrefix: string;
+    // Pick events by the start of their name, or by a tag in their topics
+    eventPrefix?: string;
+    topic?: string;
 }
 
-export default function CommunityDaysShowcase({ heading, tagline, logo, eventPrefix }: CommunityDaysShowcaseProps) {
+export default function CommunityDaysShowcase({ heading, tagline, logo, eventPrefix, topic }: CommunityDaysShowcaseProps) {
     const [scrollY, setScrollY] = useState(0);
 
     useEffect(() => {
@@ -42,11 +45,16 @@ export default function CommunityDaysShowcase({ heading, tagline, logo, eventPre
 
     const personal = portfolioData.personal;
     const events = (portfolioData.speaking as SpeakingEvent[])
-        .filter((event) => event.event.startsWith(eventPrefix))
+        .filter((event) => (
+            (eventPrefix !== undefined && event.event.startsWith(eventPrefix)) ||
+            (topic !== undefined && event.topics?.includes(topic))
+        ))
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
     const totalAudience = events.reduce((sum, event) => sum + event.audience, 0);
-    const cities = new Set(events.map((event) => event.location)).size;
+    const cities = new Set(
+        events.map((event) => event.location).filter((location) => !location.startsWith('Virtual')),
+    ).size;
 
     const socialLinks = [
         { icon: Linkedin, href: personal.linkedin, label: 'LinkedIn' },
