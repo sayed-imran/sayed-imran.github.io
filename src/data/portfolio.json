@@ -441,6 +441,18 @@
     ],
     "speaking": [
         {
+            "id": 34,
+            "event": "DevFest Jaipur 2026",
+            "title": "Your Agent Just Read the Salary Sheet: Shipping Enterprise Agents That Don't Leak",
+            "date": "2026-12-19",
+            "location": "Jaipur, Rajasthan, India",
+            "type": "Session",
+            "description": "An enterprise agent grounded on Google Drive can leak data without anyone breaking in: it inherits the user's permissions and reads whatever was shared too widely. The session covered bringing an Agent Development Kit agent into Gemini Enterprise, keeping labelled confidential docs away from the model with Sensitive Data Protection, how a hidden instruction inside a shared doc can hijack an agent, and how Model Armor screens prompts and responses as platform policy without changing the agent's code.",
+            "slides": "https://docs.google.com/presentation/d/16jahGJuohqOtMCgL6NiiUGna-UeS1366kxlReKcD8nE/edit?usp=sharing",
+            "info": "https://gdg.community.dev/events/details/google-gdg-jaipur-presents-devfest-jaipur-2026/",
+            "audience": 550
+        },
+        {
             "id": 33,
             "event": "DevFest Guwahati 2026",
             "title": "From Code to Cluster: Building Production-Ready Application from Scratch",
